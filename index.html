@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fff8f1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='13' fill='%2375d4c7'/%3E%3Ctext x='10' y='29' font-size='27' font-weight='900' font-family='sans-serif' fill='white'%3Eb.%3C/text%3E%3C/svg%3E" />
+  <title>Burbu — mi mascota de bolsillo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Burbu, inicio">
+        <span class="brand-mark" aria-hidden="true">b.</span>
+        <span class="brand-copy"><strong>burbu</strong><small>MI MASCOTA DE BOLSILLO</small></span>
+      </a>
+      <div class="top-note"><span class="live-dot"></span> TU RINCÓN ESTÁ A SALVO</div>
+      <button class="icon-button sound-button" id="soundButton" aria-label="Activar o desactivar sonidos" title="Sonido"><span id="soundIcon">♪</span></button>
+    </header>
+
+    <section class="intro-row">
+      <div>
+        <p class="eyebrow">UN POQUITO DE MAGIA, TODOS LOS DÍAS <span>✳</span></p>
+        <h1>Tu rincón <em>burbujeante</em></h1>
+        <p class="intro-copy">Cuida, juega y crea con tu nueva amiguita del agua.</p>
+      </div>
+      <div class="date-chip"><span class="date-sun">☼</span><span><b id="dayLabel">DÍA 01</b><small>UN NUEVO COMIENZO</small></span></div>
+    </section>
+
+    <section class="game-layout" aria-label="Juego de mascota virtual">
+      <div class="left-column">
+        <section class="habitat-card">
+          <div class="habitat-topline"><span class="habitat-label"><span class="tiny-wave">〰</span> LAGUNITA DE NUBE</span><button class="weather-chip" id="weatherButton" title="Cambiar el clima">☀️ <span>SOLEADITO</span></button></div>
+          <div class="habitat-scene" id="habitatScene">
+            <div class="scene-glow"></div><div class="sun-orb"></div>
+            <div class="cloud cloud-one"><i></i><i></i><i></i></div>
+            <div class="cloud cloud-two"><i></i><i></i><i></i></div>
+            <span class="sparkle sparkle-a">✦</span><span class="sparkle sparkle-b">✧</span><span class="sparkle sparkle-c">✳</span>
+            <div class="float-bubble bubble-a"></div><div class="float-bubble bubble-b"></div><div class="float-bubble bubble-c"></div>
+            <div class="plant plant-left"><i></i><i></i><i></i><b></b></div>
+            <div class="plant plant-right"><i></i><i></i><i></i><b></b></div>
+            <div class="pet-shadow"></div>
+            <canvas id="petCanvas" class="pet-canvas" width="24" height="24" role="img" aria-label="Tu mascota Burbu"></canvas>
+            <div class="scene-floor"></div>
+            <div class="scene-caption"><span class="caption-heart">♥</span><span id="sceneMessage">¡Hola, qué bonito día!</span></div>
+            <span class="scene-stamp">✿</span>
+          </div>
+          <div class="habitat-footer"><span><i class="status-pip"></i> <span id="moodLabel">BURBU ESTÁ FELIZ</span></span><span class="footer-separator">·</span><span>AGUA FRESQUITA <b>♥</b></span><span class="habitat-stars">✧ ✦ ✧</span></div>
+        </section>
+
+        <section class="actions-card">
+          <div class="section-heading"><div><p class="eyebrow">TIEMPO JUNTAS</p><h2>¿Qué hacemos?</h2></div><span class="heading-doodle">♡</span></div>
+          <div class="action-grid">
+            <button class="action-button action-feed" data-action="feed"><span class="action-icon">🍓</span><span><b>Dar de comer</b><small>Un bocadito rico</small></span><span class="action-arrow">↗</span></button>
+            <button class="action-button action-play" data-action="play"><span class="action-icon">🫧</span><span><b>Jugar</b><small>¡A hacer burbujas!</small></span><span class="action-arrow">↗</span></button>
+            <button class="action-button action-bath" data-action="bath"><span class="action-icon">🛁</span><span><b>Un bañito</b><small>Brilla de limpia</small></span><span class="action-arrow">↗</span></button>
+            <button class="action-button action-rest" data-action="rest"><span class="action-icon">💤</span><span><b>Descansar</b><small>Recargar energía</small></span><span class="action-arrow">↗</span></button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side-column">
+        <section class="pet-card">
+          <div class="card-kicker"><span>✦</span> TU COMPAÑERA</div>
+          <div class="pet-name-row"><input id="petName" class="pet-name" value="Burbu" maxlength="14" aria-label="Nombre de tu mascota" /><button id="renameHint" class="edit-name" title="Cambiar nombre" aria-label="Cambiar nombre">✎</button></div>
+          <p class="pet-subtitle">criatura de agüita <span>·</span> nivel <b id="levelLabel">1</b></p>
+          <div class="xp-row"><span>PROGRESO</span><span id="xpLabel">0 / 5 gotitas</span></div><div class="xp-track"><span id="xpBar"></span></div>
+          <div class="divider"></div>
+          <div class="needs-heading"><b>Sus cositas</b><span>cuídala mucho ♡</span></div>
+          <div class="need-list">
+            <div class="need-row"><span class="need-icon hunger-icon">♡</span><span class="need-name">Hambre</span><div class="meter"><span id="hungerBar"></span></div><b class="need-value" id="hungerValue">78</b></div>
+            <div class="need-row"><span class="need-icon joy-icon">✧</span><span class="need-name">Alegría</span><div class="meter"><span id="joyBar"></span></div><b class="need-value" id="joyValue">82</b></div>
+            <div class="need-row"><span class="need-icon clean-icon">✿</span><span class="need-name">Limpieza</span><div class="meter"><span id="cleanBar"></span></div><b class="need-value" id="cleanValue">91</b></div>
+            <div class="need-row"><span class="need-icon energy-icon">☼</span><span class="need-name">Energía</span><div class="meter"><span id="energyBar"></span></div><b class="need-value" id="energyValue">74</b></div>
+          </div>
+          <div class="care-tip"><span class="tip-icon">☁</span><span><b>Un consejito</b><small id="tipText">¡Un ratito de juego le encanta!</small></span></div>
+        </section>
+
+        <section class="studio-card">
+          <div class="studio-art"><span class="studio-sparkle">✦</span><div class="mini-palette"><i></i><i></i><i></i><i></i></div><span class="studio-pencil">✎</span></div>
+          <div class="studio-copy"><p class="eyebrow">HAZLA A TU MANERA</p><h3>Tu mini estudio</h3><p>Cambia los colores y dibuja su carita.</p><button id="openEditor" class="studio-button">EDITAR SPRITE <span>↗</span></button></div>
+        </section>
+        <p class="autosave-note"><span>♡</span> Se guarda solita en este dispositivo</p>
+      </aside>
+    </section>
+    <footer class="page-footer"><span>HECHO CON UN POQUITO DE AGÜITA Y MUCHO CARIÑO</span><span>✦ &nbsp; burbu club &nbsp; ✦</span></footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="editor-overlay" id="editorOverlay" aria-hidden="true">
+    <section class="editor-modal" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+      <header class="editor-header"><div class="editor-brand"><span class="editor-brand-icon">✎</span><span><small>BURBU CLUB · TALLER CREATIVO</small><h2 id="editorTitle">Tu mini estudio</h2></span></div><button class="close-editor" id="closeEditor" aria-label="Cerrar editor">×</button></header>
+      <div class="editor-content">
+        <div class="editor-draw-area"><div class="canvas-label"><span>✧ TU SPRITE</span><span id="pixelCount">24 × 24 PX</span></div><div class="canvas-frame"><canvas id="editorCanvas" width="24" height="24" aria-label="Lienzo para dibujar el sprite"></canvas></div><p class="editor-hint"><span>☝</span> Toca o arrastra para dibujar · ¡cada cuadrito cuenta!</p></div>
+        <div class="editor-tools"><div class="tool-heading"><span>01</span><b>Elige un color</b></div><div class="palette" id="palette" aria-label="Paleta de colores"></div><label class="custom-color-label" for="customColor"><span>＋</span> Elegir otro color <input type="color" id="customColor" value="#50cbbf" /></label><div class="tool-divider"></div><div class="tool-heading"><span>02</span><b>Tus herramientas</b></div><div class="tool-buttons"><button class="tool-button active" data-tool="draw"><span>✎</span> Dibujar</button><button class="tool-button" data-tool="erase"><span>◩</span> Borrador</button><button class="tool-button" data-tool="fill"><span>▧</span> Rellenar</button></div><div class="history-buttons"><button id="undoButton">↶ &nbsp; Deshacer</button><button id="resetButton">↻ &nbsp; Reiniciar</button></div><div class="editor-tip"><span>✧</span><p><b>¡No hay forma incorrecta!</b><br>Prueba colores distintos y dale tu toque especial.</p></div></div>
+      </div>
+      <footer class="editor-footer"><button id="exportButton" class="export-button">↓ &nbsp; Descargar PNG</button><button id="saveSprite" class="save-button">LISTA, ¡GUARDAR! <span>♡</span></button></footer>
+    </section>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
