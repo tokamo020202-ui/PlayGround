@@ -1,0 +1,8 @@
+Coloca aquí tus recursos personalizados:
+
+assets/font.ttf
+assets/background.png
+assets/sprites/pet.png
+assets/sprites/pet-happy.png
+assets/sprites/pet-sad.png
+assets/sprites/pet-sleeping.png
