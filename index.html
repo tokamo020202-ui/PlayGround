@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fffaf2" />
+  <meta name="description" content="A tiny, cozy world for your very own virtual pet." />
+  <title>Little Sprout — your pocket-sized pal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Little Sprout home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>little<span class="brand-light">sprout</span></span>
+      </a>
+      <div class="topbar-right">
+        <div class="streak-pill" title="Care for your pet every day to grow your streak"><span class="streak-flame">✦</span><span><b id="streak-count">1</b> day streak</span></div>
+        <button class="sound-button" id="sound-toggle" type="button" aria-label="Turn sound on" title="Sound effects"><span id="sound-icon">♪</span></button>
+        <div class="avatar" aria-label="Your profile">J</div>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow"><span class="sun-dot"></span> YOUR LITTLE CORNER OF THE WORLD</p>
+          <h1>A little love goes<br class="mobile-break" /> a <span>long way.</span></h1>
+        </div>
+        <div class="date-note"><span class="date-icon">☀</span><div><b id="today-label">A lovely day</b><small>Your pal is happy you’re here</small></div></div>
+      </section>
+
+      <section class="game-grid" aria-label="Pet care game">
+        <div class="world-card" id="world-card">
+          <div class="world-topline">
+            <div class="room-label"><span class="room-sparkle">✦</span><span>SPROUT’S ROOM</span></div>
+            <button class="room-button" id="room-button" type="button" title="Change the room mood"><span>☼</span> <span id="weather-label">Sunny</span><span class="chevron">⌄</span></button>
+          </div>
+          <div class="room-scene" id="room-scene">
+            <div class="sunshine"></div>
+            <div class="cloud cloud-one"><i></i><i></i><i></i></div>
+            <div class="cloud cloud-two"><i></i><i></i><i></i></div>
+            <div class="window-frame"><div class="window-sky"><span class="window-sun"></span><span class="window-cloud"></span></div><i class="window-cross-v"></i><i class="window-cross-h"></i></div>
+            <div class="shelf"><span class="shelf-pot">🌿</span><span class="shelf-book"></span><span class="shelf-book book-two"></span><span class="shelf-star">✦</span></div>
+            <div class="wall-picture"><span>✿</span><small>GROW<br />SLOW</small></div>
+            <div class="floor-line"></div>
+            <div class="rug"></div>
+            <div class="plant"><span class="plant-leaf leaf-a"></span><span class="plant-leaf leaf-b"></span><span class="plant-leaf leaf-c"></span><span class="plant-leaf leaf-d"></span><span class="plant-stem"></span><span class="plant-pot"></span></div>
+            <div class="toy-ball"><span></span></div>
+            <div class="pet-shadow"></div>
+            <div class="pet-wrap" id="pet-wrap" aria-label="Sprout the pet">
+              <div class="pet-heart" id="pet-heart">♥</div>
+              <svg class="pet-svg" viewBox="0 0 220 225" role="img" aria-label="A little peach-colored creature with tiny ears and a happy face">
+                <defs>
+                  <linearGradient id="bodyGradient" x1="0" y1="0" x2="0.92" y2="1"><stop offset="0" stop-color="#ffcf9f"/><stop offset="1" stop-color="#f5a66f"/></linearGradient>
+                  <linearGradient id="bellyGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe5c7"/><stop offset="1" stop-color="#ffd4ab"/></linearGradient>
+                  <filter id="petShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#ad6848" flood-opacity=".14"/></filter>
+                </defs>
+                <g class="pet-body-group" filter="url(#petShadow)">
+                  <path d="M52 72 Q32 33 45 21 Q63 19 83 52 Q108 40 136 52 Q157 22 175 25 Q186 43 169 77 Q184 101 178 148 Q174 195 111 198 Q48 196 42 150 Q37 104 52 72Z" fill="url(#bodyGradient)" stroke="#e98f62" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M52 38 Q57 36 70 55 Q60 57 53 60Z" fill="#ed9870"/><path d="M158 58 Q171 39 176 42 L169 66Z" fill="#ed9870"/>
+                  <ellipse cx="109" cy="148" rx="41" ry="31" fill="url(#bellyGradient)" opacity=".8"/>
+                  <ellipse cx="76" cy="113" rx="6" ry="9" fill="#48353c"/><ellipse cx="143" cy="113" rx="6" ry="9" fill="#48353c"/>
+                  <circle cx="78" cy="110" r="2" fill="#fff"/><circle cx="145" cy="110" r="2" fill="#fff"/>
+                  <ellipse class="blush blush-left" cx="62" cy="130" rx="11" ry="6" fill="#ee8791" opacity=".62"/><ellipse class="blush blush-right" cx="157" cy="130" rx="11" ry="6" fill="#ee8791" opacity=".62"/>
+                  <path d="M103 125 Q110 118 117 125 Q117 132 110 133 Q103 132 103 125Z" fill="#96565c"/>
+                  <path d="M110 132 Q105 141 98 137 M110 132 Q115 141 122 137" fill="none" stroke="#96565c" stroke-width="2.6" stroke-linecap="round"/>
+                  <path d="M102 57 Q109 53 116 57" fill="none" stroke="#fff0db" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+                </g>
+                <g class="sleep-eyes"><path d="M67 115 Q76 123 85 115 M134 115 Q143 123 152 115" fill="none" stroke="#48353c" stroke-width="4" stroke-linecap="round"/><path d="M104 130 Q110 135 116 130" fill="none" stroke="#96565c" stroke-width="2.5" stroke-linecap="round"/></g>
+                <path class="pet-collar" d="M72 166 Q109 179 148 165" fill="none" stroke="#90aaa0" stroke-width="5" stroke-linecap="round"/><circle class="pet-bell" cx="110" cy="174" r="5" fill="#f6ca67" stroke="#fff0c9" stroke-width="2"/>
+              </svg>
+              <div class="pet-name-tag"><span id="pet-name">Sprout</span><span class="name-sparkle">✦</span></div>
+            </div>
+            <div class="sleep-z" id="sleep-z" aria-hidden="true">z<span>z</span><i>z</i></div>
+            <div class="thought-bubble" id="thought-bubble"><span id="bubble-emoji">♡</span><span id="bubble-text">You’re my favorite!</span></div>
+            <div class="grass grass-one"></div><div class="grass grass-two"></div>
+            <div class="floating-hearts" id="floating-hearts" aria-hidden="true"></div>
+            <div class="scene-ground"></div>
+          </div>
+          <div class="world-caption"><div class="mood-indicator"><span class="mood-pulse"></span><span id="mood-label">Feeling peachy</span></div><span class="caption-divider"></span><span class="age-label">A tiny friend, <b id="age-label">day 1</b></span><button class="rename-link" id="rename-button" type="button">✎ Name</button></div>
+        </div>
+
+        <aside class="care-card">
+          <div class="card-heading"><div><p class="eyebrow small-eyebrow">A QUICK CHECK-IN</p><h2>How’s <span id="heading-name">Sprout</span>?</h2></div><div class="sun-stamp">✿</div></div>
+          <div class="stats-list">
+            <div class="stat-row" data-stat="hunger"><div class="stat-icon food-icon">♨</div><div class="stat-content"><div class="stat-top"><span>Full tummy</span><b id="hunger-value">76%</b></div><div class="meter"><div class="meter-fill hunger-fill" id="hunger-fill"></div></div></div><span class="stat-face" id="hunger-face">☺</span></div>
+            <div class="stat-row" data-stat="happiness"><div class="stat-icon happy-icon">✧</div><div class="stat-content"><div class="stat-top"><span>Happiness</span><b id="happiness-value">82%</b></div><div class="meter"><div class="meter-fill happy-fill" id="happiness-fill"></div></div></div><span class="stat-face" id="happiness-face">☺</span></div>
+            <div class="stat-row" data-stat="energy"><div class="stat-icon energy-icon">☾</div><div class="stat-content"><div class="stat-top"><span>Energy</span><b id="energy-value">70%</b></div><div class="meter"><div class="meter-fill energy-fill" id="energy-fill"></div></div></div><span class="stat-face" id="energy-face">☺</span></div>
+            <div class="stat-row" data-stat="cleanliness"><div class="stat-icon clean-icon">✳</div><div class="stat-content"><div class="stat-top"><span>Freshness</span><b id="cleanliness-value">90%</b></div><div class="meter"><div class="meter-fill clean-fill" id="cleanliness-fill"></div></div></div><span class="stat-face" id="cleanliness-face">☺</span></div>
+          </div>
+          <div class="care-tip"><span class="tip-icon">✦</span><p id="care-tip">A little playtime is the best way to make Sprout’s day.</p></div>
+          <div class="card-footer"><div class="level-badge"><span class="level-icon">★</span><span>LVL <b id="level-value">1</b></span><div class="xp-track"><span id="xp-fill"></span></div></div><div class="coin-count"><span>●</span><b id="coin-count">24</b></div></div>
+        </aside>
+      </section>
+
+      <section class="actions-section" aria-labelledby="actions-title">
+        <div class="actions-heading"><div><p class="eyebrow small-eyebrow">THE GOOD STUFF</p><h2 id="actions-title">Take care of your pal</h2></div><span class="action-helper">Little things make a big difference <span>↗</span></span></div>
+        <div class="action-grid">
+          <button class="action-card feed-action" data-action="feed" type="button"><span class="action-art"><span class="art-halo"></span><span class="action-emoji">🍓</span><span class="art-sparkle">✦</span></span><span class="action-copy"><b>Give a snack</b><small>A berry treat, just because</small></span><span class="action-arrow">↗</span></button>
+          <button class="action-card play-action" data-action="play" type="button"><span class="action-art"><span class="art-halo"></span><span class="action-emoji">🧶</span><span class="art-sparkle">✦</span></span><span class="action-copy"><b>Play together</b><small>A little fun &amp; a lot of joy</small></span><span class="action-arrow">↗</span></button>
+          <button class="action-card clean-action" data-action="clean" type="button"><span class="action-art"><span class="art-halo"></span><span class="action-emoji">🫧</span><span class="art-sparkle">✦</span></span><span class="action-copy"><b>Freshen up</b><small>Splish splash, all clean</small></span><span class="action-arrow">↗</span></button>
+          <button class="action-card nap-action" data-action="nap" type="button"><span class="action-art"><span class="art-halo"></span><span class="action-emoji">🌙</span><span class="art-sparkle">✦</span></span><span class="action-copy"><b>Take a nap</b><small>Everyone needs a little rest</small></span><span class="action-arrow">↗</span></button>
+        </div>
+      </section>
+
+      <footer class="page-footer"><span>Made with <b>♥</b> for little moments</span><button type="button" id="reset-button">Start fresh</button></footer>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="modal-backdrop" id="modal-backdrop" hidden><div class="rename-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" id="modal-close" type="button" aria-label="Close">×</button><span class="modal-flower">✿</span><p class="eyebrow small-eyebrow">A NAME THAT FEELS LIKE HOME</p><h2 id="modal-title">What should we call them?</h2><form id="rename-form"><label for="name-input">Your pet’s name</label><input id="name-input" name="name" maxlength="14" autocomplete="off" required /><button class="save-name" type="submit">That’s the one <span>→</span></button></form></div></div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
